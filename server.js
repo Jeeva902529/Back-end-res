@@ -23,6 +23,7 @@ app.use(cors({
   origin: (origin, callback) => {
     const allowedOrigins = [
       "http://localhost:3000",
+      "http://localhost:5173",
       "https://user-host-pb74.vercel.app",
       "https://admin-host-pb74.vercel.app",
       "https://admin-host.vercel.app" // ✅ New frontend added here
@@ -44,7 +45,7 @@ app.use(express.json());
 
 // ✅ MongoDB connection
 mongoose
-  .connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch((err) => console.log("❌ MongoDB Connection Error:", err));
 
